@@ -41,6 +41,9 @@ public class Principal {
 				case 5:
 					verLibrosNotas();
 					break;
+				case 6:
+					borrarLibro();
+					break;
 				case 7:
 					crearNota();
 					break;
@@ -50,6 +53,34 @@ public class Principal {
 		else {
 			System.err.println("No se ha conectado con S3");
 		}
+	}
+
+	private static void borrarLibro() {
+		// TODO Auto-generated method stub
+		mostrarEstanterías();
+		System.out.println("Introduce el nombre de la estantería");
+		String nombreE = t.nextLine();
+		ArrayList<Object[]> libros = ad.obtenerLibrosConDatos(nombreE);
+		if(libros.size()>0) {
+			for(Object[] o:libros) {
+				System.out.println("Título:"+o[0]+
+						"\tTamaño:"+o[1]+
+						"\tFecha Modificación:"+o[2]+
+						"\tTipo:"+o[3]);
+			}
+			System.out.println("Introduce el libro");
+			String libro = t.nextLine();
+			if(ad.borrarLibro(nombreE,libro)) {
+				System.out.println("Libro borrado");
+			}
+			else {
+				System.err.println("Error al borrar el libro");
+			}
+		}
+		else {
+			System.out.println("La estantería está vacía");
+		}
+		
 	}
 
 	private static void verLibrosNotas() {
@@ -62,13 +93,13 @@ public class Principal {
 			//Ver Libros
 			//Mostrar los libros que hay en la estantería
 			ArrayList<Object[]> libros = ad.obtenerLibrosConDatos(nombreE);
-			for(Object[] o:libros) {
-				System.out.println("Título:"+o[0]+
-						"\tTamaño:"+o[1]+
-						"\tFecha Modificación:"+o[2]+
-						"\tTipo:"+o[3]);
-			}
 			if(libros.size()>0) {
+				for(Object[] o:libros) {
+					System.out.println("Título:"+o[0]+
+							"\tTamaño:"+o[1]+
+							"\tFecha Modificación:"+o[2]+
+							"\tTipo:"+o[3]);
+				}
 				System.out.println("Introduce el nombre del libro que quieres ver");
 				String nombreL = t.nextLine();
 				String contenido = ad.obtenerContenidoLibro(nombreE,nombreL);

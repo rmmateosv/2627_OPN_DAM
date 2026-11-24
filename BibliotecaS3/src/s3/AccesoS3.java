@@ -20,6 +20,7 @@ import software.amazon.awssdk.services.s3.model.CreateBucketRequest;
 import software.amazon.awssdk.services.s3.model.CreateBucketResponse;
 import software.amazon.awssdk.services.s3.model.DeleteBucketRequest;
 import software.amazon.awssdk.services.s3.model.DeleteBucketResponse;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
 import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
@@ -256,6 +257,22 @@ public class AccesoS3 {
 			}
 			
 		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return resultado;
+	}
+	public boolean borrarLibro(String nombreE, String libro) {
+		// TODO Auto-generated method stub
+		boolean resultado = false;
+		try {
+			DeleteObjectRequest s = DeleteObjectRequest.builder()
+										.bucket(identificador+nombreE)
+										.key("libros/"+libro)
+										.build();
+			s3.deleteObject(s);
+			resultado=true;
+		} catch (Exception e) {
+			// TODO: handle exception
 			e.printStackTrace();
 		}
 		return resultado;
